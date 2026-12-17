@@ -1,26 +1,517 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #101d32;
+  --gold: #d6a84b;
+  --light: #f7f8fa;
+  --text: #172338;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: white;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+  min-height: 82px;
+  padding: 16px 7%;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: relative;
+  z-index: 10;
+}
+
+.logo, .footer h2 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.logo span, .footer span {
+  color: var(--gold);
+  display: block;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 14px;
+  transition: color .3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-call {
+  background: var(--gold);
+  color: #101d32;
+  padding: 13px 20px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  padding: 75px 7%;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 50px;
+  background:
+    linear-gradient(90deg, rgba(10,22,39,.96), rgba(10,22,39,.72)),
+    url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=85")
+    center/cover no-repeat;
+  color: white;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 68px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero-description {
+  max-width: 470px;
+  color: #d4dbe4;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.primary-btn, .secondary-btn {
+  padding: 15px 22px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.primary-btn {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.secondary-btn {
+  border: 1px solid white;
+  color: white;
+}
+
+.trust-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 35px;
+  color: #e6eaf0;
+}
+
+.trust-points span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trust-points svg {
+  color: var(--gold);
+}
+
+/* BOOKING CARD */
+
+.booking-card {
+  background: white;
+  color: var(--text);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.booking-card h2 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.booking-card > p {
+  color: #718096;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.booking-card form label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 14px 0 7px;
+}
+
+.booking-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e1e5eb;
+  border-radius: 5px;
+  padding: 12px;
+}
+
+.booking-input svg {
+  width: 18px;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.booking-input input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+}
+
+.booking-submit {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* SERVICES */
+
+.services {
+  padding: 90px 7%;
+  text-align: center;
+  background: var(--light);
+}
+
+.services h2, .why-us h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-bottom: 40px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  text-align: left;
+}
+
+.service-card {
+  background: white;
+  padding: 32px;
+  border-radius: 9px;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 8px 30px rgba(0,0,0,.04);
+}
+
+.service-card span {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.service-card h3 {
+  margin: 18px 0 12px;
+  font-size: 20px;
+}
+
+.service-card p {
+  color: #718096;
+  line-height: 1.7;
+}
+
+/* WHY US */
+
+.why-us {
+  padding: 90px 7%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.why-us h2 {
+  margin-bottom: 20px;
+}
+
+.why-us > div > p:last-child {
+  color: #718096;
+  line-height: 1.8;
+}
+
+.why-points p {
+  padding: 18px;
+  margin: 10px 0;
+  background: var(--light);
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* FOOTER */
+
+.footer {
+  background: var(--navy);
+  color: white;
+  padding: 45px 7%;
+  text-align: center;
+}
+
+.footer p {
+  color: #c5ceda;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 0;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 6%;
+  }
+
+  .booking-card {
+    max-width: 550px;
+    width: 100%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 15px 5%;
+  }
+
+  .nav-call {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 55px 5%;
+    gap: 35px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .booking-card {
+    padding: 22px;
+  }
+
+  .service-grid, .why-us {
+    grid-template-columns: 1fr;
+  }
+
+  .services, .why-us {
+    padding: 65px 5%;
+  }
+
+  .services h2, .why-us h2 {
+    font-size: 30px;
+  }
+}
+
+
+
+/* PREMIUM FLEET */
+
+.fleet {
+  padding: 90px 7%;
+  background: #fff;
+}
+
+.fleet-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.fleet-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.fleet-heading > p:last-child {
+  color: #718096;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.car-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  transition: .3s;
+}
+
+.car-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.1);
+}
+
+.car-image {
+  height: 220px;
+  overflow: hidden;
+  background: #f1f1f1;
+}
+
+.car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.car-details {
+  padding: 24px;
+}
+
+.car-model {
+  color: #b68a35;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.car-details h3 {
+  margin: 10px 0 18px;
+  font-size: 21px;
+}
+
+.car-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #718096;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.car-info span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.car-button {
+  background: #101d32;
+  color: white;
+  padding: 13px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+@media(max-width: 800px) {
+  .fleet-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  .fleet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fleet-heading h2 {
+    font-size: 29px;
+  }
 }
